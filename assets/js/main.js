@@ -172,6 +172,9 @@ async function probeWork(folder, n){
 /* 番号をまとめて並列チェック（初回表示を速くする） */
 async function discoverFolder(folder, max=60){
   const found = [];
+  /* 0.jpg / 00.jpg は任意（あれば先頭に表示） */
+  const zero = await probeWork(folder, 0);
+  if(zero) found.push({group: folder || "sketch", n: 0, url: zero});
   const BATCH = 12;
   for(let start=1; start<=max; start+=BATCH){
     const ns = [];
